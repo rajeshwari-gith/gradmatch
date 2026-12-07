@@ -48,8 +48,6 @@ def find_programs(programs, student):
     for program in programs:
         if program["degree"] != student["degree"] or program["field"] != student["field"]:
             continue
-        if student["states"] and program["state"] not in student["states"]:
-            continue
         cost = yearly_cost(program, student["home_state"])
         if cost > student["budget"]:
             continue
