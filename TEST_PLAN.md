@@ -21,10 +21,9 @@
 | GPA | — | 3.7+ | under 3.7 | 3.7+ | 3.0-3.69 | under 3.0 | 3.0+ | under 3.0 |
 | **Chance** | Reach | Match | Reach | Safety | Match | Reach | Safety | Match |
 
-## User stories
+## User story
 
-1. A student finds MS programs they can afford.
-2. A student finds PhD programs.
+A student finds MS programs they can afford.
 
 ## Tests
 
@@ -38,20 +37,20 @@
 | `tests/test_doubles/` | Test doubles (mocks) | `test_app_with_mocked_database` |
 | `tests/integration/` | Integration testing (SQLite) | `test_database` |
 | `tests/system/` | System testing (Streamlit AppTest) | `test_whole_app` |
-| `tests/acceptance/` | Acceptance testing | One test per user story |
+| `tests/acceptance/` | Acceptance testing | One test for the user story |
 
 ## Traceability
 
 | Requirement | Tests |
 |---|---|
 | REQ-1 | `test_every_branch_of_find_programs`, `test_find_programs` |
-| REQ-2 | `test_boundary_values`, `test_every_branch_of_find_programs`, `test_values_flow_through_find_programs`, story 1 |
+| REQ-2 | `test_boundary_values`, `test_every_branch_of_find_programs`, `test_values_flow_through_find_programs`, user story |
 | REQ-3 | `test_yearly_cost`, `test_values_flow_through_find_programs` |
 | REQ-4 | `test_chance`, `test_boundary_values`, `test_decision_table` |
 | REQ-5 | `test_boundary_values`, `test_every_branch_of_find_programs` |
 | REQ-6 | `test_database` |
 
-Result: 12 tests pass, 100% line and branch coverage. GitHub Actions runs them on every push.
+Result: 11 tests pass, 100% line and branch coverage. GitHub Actions runs them on every push.
 
 ## Defect log
 
