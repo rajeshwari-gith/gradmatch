@@ -1,28 +1,16 @@
-# Acceptance tests for the 3 user stories
-from datetime import date
-
-from tests.helpers import open_app, search, table
+# Acceptance tests for the user stories
+from tests.helpers import open_app, programs_table, search
 
 
 def test_story_1_student_finds_ms_programs_they_can_afford():
-    at = search(open_app(), budget=35000)
-    programs = table(at, "Programs")
+    programs = programs_table(search(open_app(), budget=35000))
     costs = list(programs["Yearly cost"])
     assert len(costs) > 0
     assert costs == sorted(costs) and max(costs) <= 35000
     assert set(programs["Chance"]) <= {"Safety", "Match", "Reach"}
 
 
-def test_story_2_student_finds_phd_programs_and_fellowships():
-    at = search(open_app(), degree="PhD", budget=100000)
-    assert len(table(at, "Programs")) == 8
-    names = list(table(at, "Scholarships")["Name"])
-    assert names[0] == "DoD National Defense Science and Engineering Graduate Fellowship"
-    assert "GVSU Graduate Assistantship" not in names
-
-
-def test_story_3_student_is_warned_about_a_close_deadline():
-    at = search(open_app(), today=date(2026, 11, 20))
-    assert "DoD SMART Scholarship is due in 11 days" in at.warning[0].value
-    deadlines = table(at, "Deadlines")
-    assert list(deadlines["Date"]) == sorted(deadlines["Date"])
+def test_story_2_student_finds_phd_programs():
+    programs = programs_table(search(open_app(), degree="PhD", budget=100000))
+    assert len(programs) == 8
+    assert set(programs["Chance"]) <= {"Safety", "Match", "Reach"}

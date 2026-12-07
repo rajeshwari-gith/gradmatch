@@ -4,8 +4,8 @@ SE 413/513 – Software Testing, Track B
 Rajeshwari Galugu and Sai Nishith Jangili
 
 GradMatch helps students plan for graduate school. Students enter their degree, field, GPA,
-home state and budget, and the app shows programs they can afford, their chance of getting in,
-scholarships, and deadlines. The data is stored in a SQLite database.
+home state and budget, and the app shows the programs they can afford and their chance of
+getting in. The data is stored in a SQLite database.
 
 Live app: https://gradmatch-app.streamlit.app
 
@@ -13,9 +13,8 @@ Live app: https://gradmatch-app.streamlit.app
 
 - `app.py` – the web page
 - `programs.py` – program search, yearly cost and admission chance
-- `scholarships.py` – scholarships and deadlines
 - `database.py` – the SQLite database
-- `data/gradmatch.db` – the program and scholarship data
+- `data/gradmatch.db` – the program data
 - `tests/` – the tests, one folder per testing technique
 
 ## Install
@@ -32,6 +31,6 @@ Live app: https://gradmatch-app.streamlit.app
 
 With coverage:
 
-`python -m pytest --cov=app --cov=programs --cov=scholarships --cov=database --cov-branch`
+`python -m pytest --cov=app --cov=programs --cov=database --cov-branch`
 
 The test plan and defect log are in `TEST_PLAN.md`.
