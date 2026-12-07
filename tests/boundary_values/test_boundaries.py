@@ -1,15 +1,12 @@
 # Equivalence partitioning and boundary value tests
-from datetime import date
-
 import pytest
 
 from programs import chance, check_gpa, find_programs
-from scholarships import qualifies, upcoming
-from tests.helpers import make_program, make_scholarship, make_student
+from tests.helpers import make_program, make_student
 
 
 def test_boundary_values():
-    # REQ-7: GPA must be 0 to 4
+    # REQ-5: GPA must be 0 to 4
     check_gpa(0.0)
     check_gpa(4.0)
     for bad in [-0.01, 4.01]:
@@ -22,11 +19,3 @@ def test_boundary_values():
 
     # REQ-2: the program costs $25,000, so a budget of $24,999 is too small
     assert [len(find_programs([make_program()], make_student(budget=b))) for b in [24999, 25000]] == [0, 1]
-
-    # REQ-5: scholarship minimum GPA of 3.0
-    assert [qualifies(make_scholarship(min_gpa=3.0), make_student(gpa=g)) for g in [2.99, 3.0]] == [False, True]
-
-    # REQ-6: warning at 14 days, not at 15; a passed deadline is hidden
-    found = upcoming([("14", "2026-11-15"), ("15", "2026-11-16"),
-                      ("passed", "2026-10-31")], date(2026, 11, 1))
-    assert [(d["days_left"], d["soon"]) for d in found] == [(14, True), (15, False)]
