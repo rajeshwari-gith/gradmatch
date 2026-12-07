@@ -4,9 +4,7 @@ from pathlib import Path
 from streamlit.testing.v1 import AppTest
 
 
-ROOT = Path(__file__).resolve().parents[1]
-APP = str(ROOT / "app.py")
-DATABASE = ROOT / "data" / "gradmatch.db"
+APP = str(Path(__file__).resolve().parents[1] / "app.py")
 
 
 def make_program(**changes):

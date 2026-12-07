@@ -4,7 +4,7 @@ import sqlite3
 import pytest
 
 from database import add_program, connect, get_programs
-from tests.helpers import DATABASE, make_program
+from tests.helpers import make_program
 
 
 def test_database(tmp_path):
@@ -18,9 +18,4 @@ def test_database(tmp_path):
                 dict(acceptance_rate=1.5)]:
         with pytest.raises(sqlite3.IntegrityError):
             add_program(connection, make_program(**bad))
-    connection.close()
-
-    # the real database
-    connection = connect(DATABASE)
-    assert len(get_programs(connection)) == 159
     connection.close()

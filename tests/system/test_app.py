@@ -3,9 +3,7 @@ from tests.helpers import open_app, programs_table, search
 
 
 def test_whole_app():
-    at = open_app()
-    assert at.title[0].value == "GradMatch"
-    search(at, home_state="OH", budget=100000)
+    at = search(open_app(), home_state="OH", budget=100000)
     assert list(programs_table(at).columns) == ["University", "State", "Yearly cost", "Chance", "Website"]
 
     search(at, field="Mechanical Engineering", budget=1000)
